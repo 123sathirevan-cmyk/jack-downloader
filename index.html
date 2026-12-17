@@ -19,14 +19,21 @@ main{width:min(100%,440px)}.brand{text-align:center;margin:12px 0 28px}.logo{wid
 <div class="inputwrap"><input id="link" type="url" placeholder="Paste TeraBox / Diskwala link…" autocomplete="url"><button id="paste" type="button">Paste</button></div>
 <div class="chips"><span class="chip">TeraBox</span><span class="chip">Diskwala</span><span class="chip">Other links</span></div>
 <button class="primary" id="check" type="button">CHECK LINK</button>
-<div class="status" id="status" role="status"></div>\n<div class="divider"></div>\n<p class="label">PREVIEW A VIDEO FROM YOUR PHONE</p>\n<input class="filebox" id="videoFile" type="file" accept="video/*">\n<p class="filehint">Choose an MP4 or another video saved on your device. Preview stays on this device.</p>\n<video class="preview" id="videoPreview" controls playsinline></video>
+<div class="status" id="status" role="status"></div>
+<div class="divider"></div>
+<p class="label">PREVIEW A VIDEO FROM YOUR PHONE</p>
+<input class="filebox" id="videoFile" type="file" accept="video/*">
+<p class="filehint">Choose an MP4 or another video saved on your device. Preview stays on this device.</p>
+<video class="preview" id="videoPreview" controls playsinline></video>
 <div class="features"><div class="feature"><b>🔗</b>Link check</div><div class="feature"><b>📱</b>Mobile UI</div><div class="feature"><b>▶️</b>Preview-ready</div></div>
 <p class="note">Prototype only: this page checks link format. Actual preview and downloading require a lawful, authorized service/API; it does not bypass access controls or download protected content.</p>
 </section>
 <p class="foot">© JACK DOWNLOADER · V1</p>
 </main>
 <script>
-const input=document.getElementById('link'),status=document.getElementById('status');\nlet activeVideoUrl=null;\ndocument.getElementById('videoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0],player=document.getElementById('videoPreview');if(!file)return;if(!file.type.startsWith('video/')){status.style.display='block';status.textContent='Please choose a video file.';return}if(activeVideoUrl)URL.revokeObjectURL(activeVideoUrl);activeVideoUrl=URL.createObjectURL(file);player.src=activeVideoUrl;player.style.display='block';player.load();status.style.display='block';status.textContent='Video ready to preview: '+file.name;});
+const input=document.getElementById('link'),status=document.getElementById('status');
+let activeVideoUrl=null;
+document.getElementById('videoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0],player=document.getElementById('videoPreview');if(!file)return;if(!file.type.startsWith('video/')){status.style.display='block';status.textContent='Please choose a video file.';return}if(activeVideoUrl)URL.revokeObjectURL(activeVideoUrl);activeVideoUrl=URL.createObjectURL(file);player.src=activeVideoUrl;player.style.display='block';player.load();status.style.display='block';status.textContent='Video ready to preview: '+file.name;});
 document.getElementById('paste').onclick=async()=>{try{input.value=await navigator.clipboard.readText();status.style.display='block';status.textContent='Link pasted. Tap CHECK LINK.'}catch(e){status.style.display='block';status.textContent='Clipboard access unavailable. Long-press the box and choose Paste.'}};
 document.getElementById('check').onclick=()=>{const v=input.value.trim();status.style.display='block';if(!v){status.textContent='Please paste a link first.';return}try{const u=new URL(v);const host=u.hostname.toLowerCase();const service=host.includes('terabox')?'TeraBox':host.includes('diskwala')?'Diskwala':'Unknown service';status.textContent=(u.protocol==='https:'||u.protocol==='http:')?'Valid URL format detected · Service: '+service+'. Actual video access is not connected yet.':'Please use an http or https link.'}catch(e){status.textContent='That does not look like a valid web link. Please check and try again.'}};
 </script>
