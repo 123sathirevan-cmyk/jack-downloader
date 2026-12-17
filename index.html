@@ -20,7 +20,7 @@ main{width:min(100%,440px)}.brand{text-align:center;margin:12px 0 28px}.logo{wid
 <div class="chips"><span class="chip">TeraBox</span><span class="chip">Diskwala</span><span class="chip">Other links</span></div>
 <button class="primary" id="check" type="button">CHECK LINK</button>
 <div class="status" id="status" role="status"></div>
-<a class="secondary" id="openShare" target="_blank" rel="noopener noreferrer">OPEN SHARE LINK ↗</a>
+<a class="secondary" id="openShare">OPEN IN TERABOX / DISKWALA APP ↗</a>
 <div class="divider"></div>
 <p class="label">PREVIEW A VIDEO FROM YOUR PHONE</p>
 <input class="filebox" id="videoFile" type="file" accept="video/*">
@@ -36,7 +36,7 @@ const input=document.getElementById('link'),status=document.getElementById('stat
 let activeVideoUrl=null;
 document.getElementById('videoFile').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0],player=document.getElementById('videoPreview');if(!file)return;if(!file.type.startsWith('video/')){status.style.display='block';status.textContent='Please choose a video file.';return}if(activeVideoUrl)URL.revokeObjectURL(activeVideoUrl);activeVideoUrl=URL.createObjectURL(file);player.src=activeVideoUrl;player.style.display='block';player.load();status.style.display='block';status.textContent='Video ready to preview: '+file.name;});
 document.getElementById('paste').onclick=async()=>{try{input.value=await navigator.clipboard.readText();status.style.display='block';status.textContent='Link pasted. Tap CHECK LINK.'}catch(e){status.style.display='block';status.textContent='Clipboard access unavailable. Long-press the box and choose Paste.'}};
-document.getElementById('check').onclick=()=>{const v=input.value.trim();status.style.display='block';openShare.style.display='none';if(!v){status.textContent='Please paste a link first.';return}try{const u=new URL(v);const host=u.hostname.toLowerCase();const service=host.includes('terabox')?'TeraBox':host.includes('diskwala')?'Diskwala':'Unknown service';if(u.protocol==='https:'||u.protocol==='http:'){status.textContent='Valid URL format detected · Service: '+service+'. Direct preview is not connected yet. Use the button below to open the original share page.';openShare.href=u.href;openShare.style.display='block';openShare.textContent='OPEN '+service.toUpperCase()+' SHARE LINK ↗'}else{status.textContent='Please use an http or https link.'}}catch(e){status.textContent='That does not look like a valid web link. Please check and try again.'}};
+document.getElementById('check').onclick=()=>{const v=input.value.trim();status.style.display='block';openShare.style.display='none';if(!v){status.textContent='Please paste a link first.';return}try{const u=new URL(v);const host=u.hostname.toLowerCase();const service=host.includes('terabox')?'TeraBox':host.includes('diskwala')?'Diskwala':'Unknown service';if(u.protocol==='https:'||u.protocol==='http:'){status.textContent='Valid URL format detected · Service: '+service+'. Direct preview is not connected yet. Tap the button below; Android may open the service app if supported, otherwise its share page.';openShare.href=u.href;openShare.style.display='block';openShare.textContent='OPEN '+service.toUpperCase()+' LINK / APP ↗'}else{status.textContent='Please use an http or https link.'}}catch(e){status.textContent='That does not look like a valid web link. Please check and try again.'}};
 </script>
 </body>
 </html>
